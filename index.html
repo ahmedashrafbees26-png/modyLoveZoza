@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Good Morning, My World ✨</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe4e1 50%, #f3e5f5 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+        /* Floating Soft Particles */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            animation: floatUp linear infinite;
+            opacity: 0.6;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.6) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.1) rotate(360deg); opacity: 0; }
+        }
+        /* Glassmorphism Card */
+        .card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            padding: 45px 35px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(235, 175, 195, 0.35);
+            text-align: center;
+            max-width: 400px;
+            width: 88%;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            z-index: 10;
+        }
+        .subtitle {
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #b5838d;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #d67d98;
+            font-size: 2.6rem;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+        p.desc {
+            color: #725e65;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        /* Soft Romantic Button */
+        .btn {
+            background: linear-gradient(45deg, #ffb6c1, #e899ac);
+            color: white;
+            border: none;
+            padding: 14px 34px;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(240, 150, 170, 0.4);
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(240, 150, 170, 0.6);
+            background: linear-gradient(45deg, #e899ac, #ffb6c1);
+        }
+        /* Hidden Message Reveal */
+        .secret-message {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(255, 240, 245, 0.8);
+            border-radius: 20px;
+            border: 1px solid #f8c8d8;
+            animation: fadeIn 0.8s ease-in-out forwards;
+        }
+        .code-line {
+            font-family: 'Courier New', Courier, monospace;
+            color: #b56576;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+        .love-text {
+            color: #5c4d51;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="subtitle">System Status: Morning Routine</div>
+        <h1>Good Morning, Beautiful 🌸</h1>
+        <p class="desc">May your morning be as bright and wonderful as your smile. Ready to initialize a perfect day?</p>
+        
+        <button class="btn" onclick="revealLove()">Execute Morning.sys ✨</button>
+
+        <div class="secret-message" id="extraMessage">
+            <div class="code-line">while (life.exists()) { love++; }</div>
+            <p class="love-text">
+                Just a reminder before you start your day: you are my favorite algorithm, my smartest solution, and the absolute best decision I’ve ever made. Have a lovely day, my sweet engineer! ❤️
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Soft floating particles (Hearts & Stars)
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            const items = ['🌸', '✨', '💖', '🤍', '🌷'];
+            particle.innerHTML = items[Math.floor(Math.random() * items.length)];
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.fontSize = (Math.random() * 12 + 14) + 'px';
+            particle.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            document.body.appendChild(particle);
+
+            setTimeout(() => { particle.remove(); }, 8000);
+        }
+        setInterval(createParticle, 450);
+
+        // Click interaction with gentle burst effect
+        function revealLove() {
+            const msg = document.getElementById('extraMessage');
+            msg.style.display = 'block';
+            
+            for(let i = 0; i < 12; i++) {
+                setTimeout(createParticle, i * 60);
+            }
+        }
+    </script>
+</body>
+</html>
