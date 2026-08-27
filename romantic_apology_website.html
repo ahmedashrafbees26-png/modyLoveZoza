@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>قصتنا.. واعتذار من القلب ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #0d1b2a 0%, #1b263b 50%, #170d27 100%);
+      --accent-pink: #ff4b72;
+      --accent-soft-pink: #ff85a1;
+      --gold-light: #f7d070;
+      --card-bg: rgba(255, 255, 255, 0.05);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --text-main: #f8f9fa;
+      --text-sub: #d1d5db;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Floating stars background effect */
+    .bg-stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
+      opacity: 0.3;
+      animation: twinkle 3s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 0.8; transform: scale(1.2); }
+    }
+
+    .container {
+      max-width: 650px;
+      width: 100%;
+      position: relative;
+      z-index: 10;
+    }
+
+    .step-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 35px 25px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      margin-bottom: 25px;
+      display: none;
+      animation: fadeIn 0.8s ease-out forwards;
+    }
+
+    .step-card.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 75, 114, 0.15);
+      color: var(--accent-soft-pink);
+      border: 1px solid rgba(255, 75, 114, 0.3);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1, h2 {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      margin-bottom: 15px;
+      line-height: 1.4;
+    }
+
+    h1 { font-size: 1.8rem; color: #ffffff; }
+    h2 { font-size: 1.5rem; color: var(--gold-light); }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--text-sub);
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--accent-pink), #d62828);
+      color: #fff;
+      border: none;
+      padding: 14px 32px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(255, 75, 114, 0.4);
+      transition: all 0.3s ease;
+      outline: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 30px rgba(255, 75, 114, 0.6);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: none;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.2);
+      box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
+    }
+
+    /* Timeline Section styling */
+    .timeline {
+      text-align: right;
+      margin: 20px 0;
+      position: relative;
+      padding-right: 20px;
+      border-right: 2px solid rgba(255, 75, 114, 0.3);
+    }
+
+    .timeline-item {
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: '✨';
+      position: absolute;
+      right: -31px;
+      top: 0;
+      background: #1b263b;
+      border-radius: 50%;
+      font-size: 0.9rem;
+    }
+
+    .timeline-title {
+      font-weight: 700;
+      color: var(--accent-soft-pink);
+      font-size: 1.1rem;
+      margin-bottom: 5px;
+    }
+
+    .timeline-desc {
+      font-size: 0.98rem;
+      color: var(--text-sub);
+      line-height: 1.6;
+    }
+
+    /* Apology Text Box */
+    .apology-box {
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px dashed rgba(255, 255, 255, 0.2);
+      text-align: right;
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: #f1f5f9;
+      margin-bottom: 25px;
+      min-height: 140px;
+    }
+
+    .interactive-btns {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      position: relative;
+      min-height: 60px;
+    }
+
+    #runawayBtn {
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .heart-icon {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+
+    footer {
+      margin-top: 30px;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.4);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-stars" id="starsContainer"></div>
+
+  <div class="container">
+
+    <!-- Step 1: Intro -->
+    <div class="step-card active" id="step1">
+      <div class="heart-icon">🥀</div>
+      <div class="badge">مكانش قصدي أزعل أجمل حاجة في حياتي</div>
+      <h1>عارف إن في حاجة زعلتك.. ومستحيل اسيبك زعلانة</h1>
+      <p>البيت واليوم والكلية من غير ضحكتك وصوتك مايلزمونيش.. ممكن تديني فرصة افتكر معاكي احنا بدأنا إزاي؟</p>
+      <button class="btn" onclick="nextStep(2)">افتكر معايا ❤️</button>
+    </div>
+
+    <!-- Step 2: Timeline Story -->
+    <div class="step-card" id="step2">
+      <div class="badge">رحلتنا البسيطة والجميلة 💫</div>
+      <h2>أجمل الصدف في حياتي</h2>
+      
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-title">سيشنز الـ IEEE 💻</div>
+          <div class="timeline-desc">كنت بشوفك من بعيد وكل يوم بقول يا رب يجمعنا أي تعامل.. كنت بكراش عليكِ ومش عارف أقول إزاي!</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-title">أول كلام بيننا (ويب الكلية) 🚀</div>
+          <div class="timeline-desc">لما جيتي تسأليني وتطلبي مساعدتي في سايت الكلية.. ما تتخيليش الفرحة اللي كانت في قلبي إنك إنتي اللي بدأتي الكلام!</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-title">يوم البروجيكت 🌸</div>
+          <div class="timeline-desc">لما شفتك وشفتيني، ومن بعدها بقيت بتلكك بأي طريقة عشان بس أسمع صوتك وأتكلم معاكي.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-title">اليوم المميز (23/8) 💍❤️</div>
+          <div class="timeline-desc">اليوم اللي اعترفتلك فيه بحبي، وكانت أجمل مفاجأة في حياتي لما لقيتك إنتي كمان بتشاركيني نفس الشعور.</div>
+        </div>
+      </div>
+
+      <button class="btn" onclick="nextStep(3)">وعشان كل ده.. اسمعيني 🥺</button>
+    </div>
+
+    <!-- Step 3: Apology Text & typing effect -->
+    <div class="step-card" id="step3">
+      <div class="badge">رسالة اعتذار من أعماق قلبي 💌</div>
+      <h2>أنا آسف.. بحق كل لحظة حلوة بيننا</h2>
+      
+      <div class="apology-box" id="typingBox">
+        <!-- Typed JS will write content here -->
+      </div>
+
+      <div class="interactive-btns">
+        <button class="btn" id="forgiveBtn" onclick="forgive()">سامحتك خلاص ❤️</button>
+        <button class="btn btn-secondary" id="runawayBtn" onmouseover="moveButton()" onclick="moveButton()">لسه زعلانة شويه 🥺</button>
+      </div>
+    </div>
+
+    <!-- Step 4: Final Success Page -->
+    <div class="step-card" id="step4">
+      <div class="heart-icon">💖✨</div>
+      <div class="badge">23/8/2026 - بداية عهد جديد</div>
+      <h1>نوّرتي قلبي وحياتي من تاني!</h1>
+      <p>أوعدك إني أحافظ عليكي، وما أسمحش لأي سوء تفاهم يزعل العينين الحلوة دي تاني أبداً.. بحبك! 🌹</p>
+      <button class="btn btn-secondary" onclick="restart()">نعيد الذكريات تاني؟ 🔄</button>
+    </div>
+
+    <footer>صُنع بحب وشغف خصيصاً لأغلى إنسانة 💖</footer>
+  </div>
+
+  <script>
+    // Generate Stars
+    const starsContainer = document.getElementById('starsContainer');
+    for (let i = 0; i < 40; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      star.style.width = Math.random() * 3 + 'px';
+      star.style.height = star.style.width;
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.animationDelay = Math.random() * 3 + 's';
+      starsContainer.appendChild(star);
+    }
+
+    // Step navigation
+    function nextStep(stepNumber) {
+      document.querySelectorAll('.step-card').forEach(card => card.classList.remove('active'));
+      document.getElementById('step' + stepNumber).classList.add('active');
+
+      if (stepNumber === 3) {
+        startTyping();
+      }
+    }
+
+    // Typing effect for apology
+    const apologyText = "حقك عليا.. أنا عارف إن حصل سوء تفاهم وتسببت في إنك تضايقي، وده آخر شيء في الدنيا ممكن أتمناه. إحنا يلا لسه بادئين أجمل قصة في 23/8، ومش عايز أي زعل يقلل من حلاوة البدايات دي. إنتي غالية عليا جداً، وكل خطوة مشيناها من يوم سيشنز IEEE لحد النهاردة تعنيلي الدنيا كلها.. سامحيني؟ 🥺❤️";
+    
+    let typedIndex = 0;
+    function startTyping() {
+      const box = document.getElementById('typingBox');
+      box.innerHTML = "";
+      typedIndex = 0;
+      function type() {
+        if (typedIndex < apologyText.length) {
+          box.innerHTML += apologyText.charAt(typedIndex);
+          typedIndex++;
+          setTimeout(type, 35);
+        }
+      }
+      type();
+    }
+
+    // Interactive button move (Playful runaway button)
+    function moveButton() {
+      const btn = document.getElementById('runawayBtn');
+      const x = Math.random() * 140 - 70; // move horizontally within range
+      const y = Math.random() * 80 - 40;   // move vertically within range
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    // Forgiveness Celebration
+    function forgive() {
+      // Launch Confetti Hearts & Colors
+      confetti({
+        particleCount: 120,
+        spread: 80,
+        origin: { y: 0.6 },
+        colors: ['#ff4b72', '#ff85a1', '#f7d070', '#ffffff']
+      });
+
+      setTimeout(() => {
+        confetti({
+          particleCount: 60,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0 }
+        });
+        confetti({
+          particleCount: 60,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1 }
+        });
+      }, 300);
+
+      nextStep(4);
+    }
+
+    function restart() {
+      nextStep(1);
+    }
+  </script>
+</body>
+</html>
